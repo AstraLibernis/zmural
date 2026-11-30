@@ -203,6 +203,17 @@ pub fn build(b: *std.Build) void {
     b.step("crashcode", "Turn a crash code into functions and lines (-- \"zmural 0.1.0 linux crash: ...\")").dependOn(&decode.step);
     addTests(b, test_step, crashcode.root_module);
 
+    // `zig build gen-webview2 -- <path to WebView2.h>` regenerates
+    // src/os/webview2.zig from the WebView2 SDK's header (tools/gen_webview2.zig;
+    // committed, so normal builds need neither the generator run nor the SDK).
+    {
+        const tool = hostTool(b, test_step, "gen_webview2", "tools/gen_webview2.zig");
+        const run = b.addRunArtifact(tool);
+        run.addPassthruArgs();
+        run.addArg(fromRoot(b, "src/os/webview2.zig"));
+        b.step("gen-webview2", "Regenerate src/os/webview2.zig (-- <path to WebView2.h>)").dependOn(&run.step);
+    }
+
     // `zig build starter-wallpaper` regenerates assets/wallpapers/Prism.webm,
     // the wallpaper zmural ships with, from tools/wallgen.zig (committed, so
     // normal builds need neither the generator run nor ffmpeg).
@@ -409,6 +420,18 @@ fn addExe(
     const exe = b.addExecutable(.{ .name = name, .root_module = mod });
     b.installArtifact(exe);
     addTests(b, test_step, mod);
+    return exe;
+}
+
+/// A tool of this repository, built for the machine that runs the build; its
+/// unit tests join `zig build test`.
+fn hostTool(b: *std.Build, test_step: *std.Build.Step, name: []const u8, root: []const u8) *std.Build.Step.Compile {
+    const exe = b.addExecutable(.{ .name = name, .root_module = b.createModule(.{
+        .root_source_file = b.path(root),
+        .target = b.graph.host,
+        .optimize = .debug,
+    }) });
+    addTests(b, test_step, exe.root_module);
     return exe;
 }
 
