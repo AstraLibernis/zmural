@@ -19,7 +19,7 @@ work), and the programs are a few MB in any mode. The cost of ReleaseFast: a mem
 that ReleaseSafe would stop with a message can corrupt memory silently instead. So
 correctness is judged where the checks are on: the unit tests and the working build
 (Debug). Panics and faults are still logged with a crash code in ReleaseFast
-(`tools/crash-test.sh`).
+(`zchecks/zmural/tools/crash-test.sh`).
 
 **Measuring:** speed, CPU and timing are measured on ReleaseSafe or ReleaseFast builds,
 never on the working (Debug) build, which can be ten times slower.
@@ -48,7 +48,7 @@ What CI tests before publishing: the unit tests on both OSes; on Windows the zip
 unzipped into an empty folder and run (playback through libmpv, the CLI, crash codes,
 start with Windows, the uninstaller); on Linux the tarball's contents, its glibc ceiling and
 its debugging info. A hosted Linux runner has no GPU, so the tarball's desktop tests
-(`tools/package-test.sh`, `tools/package-debian-test.sh`, `tools/crash-test.sh`) run on a
+(`tools/package-test.sh`, `zchecks/zmural/tools/package-debian-test.sh`, `zchecks/zmural/tools/crash-test.sh`) run on a
 machine with one before tagging.
 
 ## Building a package by hand
@@ -86,7 +86,7 @@ Before publishing:
   the first Windows release: keep a copy of the mpv and FFmpeg sources that build used,
   so the LGPL source offer doesn't depend on the zhongfly release staying up.
 - Linux: `tools/package-test.sh` (the tarball extracted into an empty home) and
-  `tools/package-debian-test.sh` (inside Debian 12).
+  `zchecks/zmural/tools/package-debian-test.sh` (inside Debian 12).
 - Windows: CI unzips the package into an empty folder on the Windows runner and runs it;
   on a real Windows desktop, [WINDOWS-PASS.md](WINDOWS-PASS.md) before publishing (no
   runner clicks a window).
@@ -187,6 +187,6 @@ looks them up in `zmural.pdb` through dbghelp.dll.
 
 The time is local, like the rest of the log. Ask the user for the log (Linux
 `~/.local/state/zmural/zmural.log`, Windows `%LOCALAPPDATA%\zmural\zmural.log`), take the
-release named in the line, and look the addresses up as above. `tools/crash-test.sh` makes
+release named in the line, and look the addresses up as above. `zchecks/zmural/tools/crash-test.sh` makes
 crashes on purpose (`ZMURAL_TEST_CRASH=zmural:panic`, `zmural:fault`, `renderer:panic`,
 `host:panic`) and checks they land there; on Windows, CI's zip test does the same for zmural's own panic.

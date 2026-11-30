@@ -56,7 +56,7 @@ pub fn run(init: std.process.Init, opts: Options) !u8 {
     // Testing aid: `ZMURAL_TEST_SLOW_UNINSTALL=<ms>` waits before removing
     // anything, as switching a real Plasma back over D-Bus takes a while, so
     // the rig can check nothing is cut short when zmural's processes die
-    // with it (tools/uninstall-test.sh).
+    // with it (zchecks/zmural/tools/uninstall-test.sh).
     if (env.get("ZMURAL_TEST_SLOW_UNINSTALL")) |v| sleepMs(std.fmt.parseUnsigned(u32, v, 10) catch 0);
     switch (builtin.os.tag) {
         .linux => try removeLinux(gpa, arena, io, env, &r),

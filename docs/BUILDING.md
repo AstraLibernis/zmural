@@ -45,7 +45,20 @@ zig build -Dtarget=x86_64-windows  # cross-compile for Windows (from Linux)
 zig build starter-wallpaper        # remake Prism, the wallpaper zmural ships (tools/wallgen.zig)
 ```
 
-The Linux test rigs (headless compositors, packaging, crashes) are the `tools/*-test.sh` scripts; `tools/sandbox-deps.sh --check` lists what they need.
+The Linux test rigs (headless compositors, packaging, crashes) are the `tools/*-test.sh` scripts; `zchecks/zmural/tools/sandbox-deps.sh --check` lists what they need.
+
+## Where the desktop tests are
+
+The tests that run zmural inside real desktops (sway, niri, KWin, GNOME Shell and the other
+compositors), the packaging and uninstall tests, the soak test and the script that installs
+what they need in a dev container are shell scripts, and since 2026-11-30 they are not part of
+this repository: they live in the separate private repository `AstraLibernis/zchecks`, folder
+`zmural/tools/`, and are run from there against this checkout (`ZMURAL=/path/to/zmural`, by
+default the checkout next to it). This repository keeps the Zig unit tests (`zig build test`).
+Still here, until they are replaced by Zig tools together with the CI workflow that calls
+them: `tools/instance-test.sh`, `tools/package-test.sh`, `tools/plugin-root.sh`,
+`tools/libmpv.ps1`, `tools/release.sh`, `tools/release-publish.sh` and
+`tools/vendor-waywallen-display.sh`.
 
 ## What zmural needs, exactly
 
