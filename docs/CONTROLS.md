@@ -1,5 +1,9 @@
 # Every control, and what tests it
 
+> **2026-11-30:** the CI workflow (`.github/workflows/ci.yml`) was removed, to be rebuilt later, and the
+> tests and development scripts moved to the separate `zchecks` repository (folder `zmural/tools/`).
+> Where this page says CI or Actions, it describes how things were done until then.
+
 Every button, menu item, key and command a user can reach, what it does, and what proves it
 works on each OS. Made on 2026-10-12, after a blind test of the v0.1.0 release
 (`notes/blind-test-2026-10-12.md`) found a tray menu that never opens on Sway and buttons that

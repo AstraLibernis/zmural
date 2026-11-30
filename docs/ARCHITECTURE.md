@@ -121,7 +121,7 @@ zmural/
 │   │   └── linux/                # backend selection + the layer-shell host (`zmural --layer-shell`)
 │   ├── settings/                 # the settings window (a thread inside zmural): shared pages and widgets, a backend per OS
 │   └── cli/                      # zmural-console (command-line client)
-├── .github/workflows/ci.yml      # builds and unit-tests both OSes; boots zmural on both
+├── (.github/workflows/ci.yml)    # removed 2026-11-30, to be rebuilt: built and unit-tested both OSes
 ├── third_party/                  # vendored waywallen-display (the KDE plugin and GNOME extension)
 ├── tools/                        # generators and the Linux test scripts
 ├── docs/                         # build plan, building, releasing, architecture, wallpaper format

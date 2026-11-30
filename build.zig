@@ -240,9 +240,9 @@ pub fn build(b: *std.Build) void {
     var gnome_extension: ?*std.Build.Step = null;
     // A program built against a library runs only on that version of it or
     // newer, so the plugins that ship are built inside the oldest system that
-    // meets what they declare (tools/plugin-root.sh: Debian 13), not on
+    // meets what they declare (zchecks/zmural/tools/plugin-root.sh: Debian 13), not on
     // whatever machine makes the release.
-    const plugin_root = b.option([]const u8, "plugin-root", "Build the KDE plugin and GNOME extension inside this system root (tools/plugin-root.sh)");
+    const plugin_root = b.option([]const u8, "plugin-root", "Build the KDE plugin and GNOME extension inside this system root (zchecks/zmural/tools/plugin-root.sh)");
     // CMake reads the plugins' version from Cargo.toml only when it
     // configures, and a reused build folder never configures again: after a
     // version bump the plugins would still report the old one.
@@ -312,15 +312,15 @@ pub fn build(b: *std.Build) void {
     // glibc (the -Dtarget) so it runs on distros older than this one; the
     // libraries it loads (libmpv, Mesa, Cairo, Pango) are the system's. The
     // KDE plugin and GNOME extension are built inside -Dplugin-root (the
-    // oldest system they declare: tools/plugin-root.sh), for the same reason.
+    // oldest system they declare: zchecks/zmural/tools/plugin-root.sh), for the same reason.
     if (os == .linux) {
         const name = b.fmt("zmural-{s}-linux-x86_64", .{zon.version});
         const dir: std.Build.InstallDir = .{ .custom = b.fmt("package/{s}", .{name}) };
         const package = b.step("package", "Build the Linux release folder and .tar.gz (use -Doptimize=ReleaseFast -Dtarget=x86_64-linux-gnu.2.36)");
         if (target.query.glibc_version == null) {
-            package.dependOn(&b.addFail("name the oldest glibc the package must run on, so no newer symbol slips in: zig build package -Doptimize=ReleaseFast -Dtarget=x86_64-linux-gnu.2.36 -Dplugin-root=$(tools/plugin-root.sh)").step);
+            package.dependOn(&b.addFail("name the oldest glibc the package must run on, so no newer symbol slips in: zig build package -Doptimize=ReleaseFast -Dtarget=x86_64-linux-gnu.2.36 -Dplugin-root=$(zchecks/zmural/tools/plugin-root.sh)").step);
         } else if (plugin_root == null) {
-            package.dependOn(&b.addFail("build the KDE plugin and GNOME extension on the oldest system they declare, so they load there and on everything newer: -Dplugin-root=$(tools/plugin-root.sh)").step);
+            package.dependOn(&b.addFail("build the KDE plugin and GNOME extension on the oldest system they declare, so they load there and on everything newer: -Dplugin-root=$(zchecks/zmural/tools/plugin-root.sh)").step);
         } else {
             const tar = b.addSystemCommand(&.{ "tar", "--owner=0", "--group=0", "-czf" });
             tar.addDirectoryArg2(installPrefix("package"), .{ .suffix = b.fmt("/{s}.tar.gz", .{name}) });

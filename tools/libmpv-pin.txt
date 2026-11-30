@@ -1,5 +1,5 @@
-# The one libmpv build zmural's Windows release ships. Read by tools/libmpv.ps1
-# (which CI runs); change it with `tools/libmpv.ps1 -Update`, never by hand.
+# The one libmpv build zmural's Windows release ships. Read by zchecks/zmural/tools/libmpv.ps1
+# (which CI runs); change it with `zchecks/zmural/tools/libmpv.ps1 -Update`, never by hand.
 # Upstream keeps only recent builds: see docs/RELEASING.md, "The pinned libmpv".
 repo=zhongfly/mpv-winbuild
 tag=2026-11-20-ee54be6e1d

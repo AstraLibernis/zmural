@@ -27,7 +27,7 @@ zmural also uses their work directly:
   KDE Plasma wallpaper package and the GNOME Shell extension. zmural ships
   it as its KDE and GNOME display plugins. Its only changes are renames
   (socket path, D-Bus name, plugin IDs, QML module URIs) and zmural's
-  wording, all applied by `tools/vendor-waywallen-display.sh`; see
+  wording, all applied by `zchecks/zmural/tools/vendor-waywallen-display.sh`; see
   `third_party/waywallen-display/VENDORED.md`. Its `glibc-2.17.h` is MIT,
   Copyright 2021 Bill Zissimopoulos (notice in the file).
 - **Ported logic:** zmural's Hyprland and Wayfire window watchers

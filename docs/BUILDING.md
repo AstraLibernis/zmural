@@ -4,7 +4,7 @@ zmural is written in Zig 0.17 and built with `zig build`. One codebase builds a 
 
 ## Windows
 
-You need Zig 0.17 and two third-party runtimes, which aren't in git; `.github/workflows/ci.yml` fetches the pinned builds and shows where they come from (see also [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)):
+You need Zig 0.17 and two third-party runtimes, which aren't in git; the CI workflow fetched the pinned builds until it was removed on 2026-11-30 (`zchecks/zmural/tools/libmpv.ps1` fetches libmpv, and `tools/libmpv-pin.txt` says which build) (see also [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)):
 
 - `third_party/mpv/`: `libmpv-2.dll` (an LGPL build of mpv) and `SOURCE.txt`.
 - `third_party/webview2/`: `WebView2Loader.dll`, `LICENSE.txt`, `NOTICE.txt` and `SOURCE.txt`, for web wallpapers.
@@ -18,16 +18,16 @@ zig build package -Doptimize=ReleaseFast -Dtarget=x86_64-windows   # the release
 
 ## Linux
 
-You need Zig 0.17 and the runtime libraries from the README's [Install](../README.md#install) section. The KDE plugin and the GNOME extension have build tools of their own: CMake, Ninja, pkg-config, gettext, EGL/GLES/GBM dev files, and Qt 6 (KDE) or GTK 4.10+ and GObject-Introspection (GNOME). The full list is the package list in `tools/plugin-root.sh`. `-Dplugin-root` also needs `bwrap` (bubblewrap), and `package` needs `objcopy` (binutils).
+You need Zig 0.17 and the runtime libraries from the README's [Install](../README.md#install) section. The KDE plugin and the GNOME extension have build tools of their own: CMake, Ninja, pkg-config, gettext, EGL/GLES/GBM dev files, and Qt 6 (KDE) or GTK 4.10+ and GObject-Introspection (GNOME). The full list is the package list in `zchecks/zmural/tools/plugin-root.sh`. `-Dplugin-root` also needs `bwrap` (bubblewrap), and `package` needs `objcopy` (binutils).
 
 ```
 zig build -Doptimize=ReleaseFast                   # the programs, in zig-out/bin
 zig build kde-plugin -Doptimize=ReleaseFast        # KDE Plasma only (build tools above)
 zig build gnome-extension -Doptimize=ReleaseFast   # GNOME only (build tools above)
-zig build package -Doptimize=ReleaseFast -Dtarget=x86_64-linux-gnu.2.36 -Dplugin-root=$(tools/plugin-root.sh)   # all of it, as the release tarball in zig-out/package
+zig build package -Doptimize=ReleaseFast -Dtarget=x86_64-linux-gnu.2.36 -Dplugin-root=$(zchecks/zmural/tools/plugin-root.sh)   # all of it, as the release tarball in zig-out/package
 ```
 
-zmural itself is tried on Debian 12 (glibc 2.36). The KDE plugin and GNOME extension are built inside a Debian 13 root (`tools/plugin-root.sh` makes it once, in `~/.cache/zmural-build/debian13`; `$ZMURAL_PLUGIN_ROOT` puts it elsewhere), the oldest system with what they declare, so they load there and on everything newer. It is kept out of `~/.cache/zmural`, which `zmural-console uninstall` deletes.
+zmural itself is tried on Debian 12 (glibc 2.36). The KDE plugin and GNOME extension are built inside a Debian 13 root (`zchecks/zmural/tools/plugin-root.sh` makes it once, in `~/.cache/zmural-build/debian13`; `$ZMURAL_PLUGIN_ROOT` puts it elsewhere), the oldest system with what they declare, so they load there and on everything newer. It is kept out of `~/.cache/zmural`, which `zmural-console uninstall` deletes.
 
 ## Working builds and released builds
 
@@ -47,18 +47,23 @@ zig build starter-wallpaper        # remake Prism, the wallpaper zmural ships (t
 
 The Linux test rigs (headless compositors, packaging, crashes) are the `tools/*-test.sh` scripts; `zchecks/zmural/tools/sandbox-deps.sh --check` lists what they need.
 
-## Where the desktop tests are
+## Where the tests and the development scripts are
 
-The tests that run zmural inside real desktops (sway, niri, KWin, GNOME Shell and the other
-compositors), the packaging and uninstall tests, the soak test and the script that installs
-what they need in a dev container are shell scripts, and since 2026-11-30 they are not part of
-this repository: they live in the separate private repository `AstraLibernis/zchecks`, folder
-`zmural/tools/`, and are run from there against this checkout (`ZMURAL=/path/to/zmural`, by
-default the checkout next to it). This repository keeps the Zig unit tests (`zig build test`).
-Still here, until they are replaced by Zig tools together with the CI workflow that calls
-them: `tools/instance-test.sh`, `tools/package-test.sh`, `tools/plugin-root.sh`,
-`tools/libmpv.ps1`, `tools/release.sh`, `tools/release-publish.sh` and
-`tools/vendor-waywallen-display.sh`.
+This repository holds the app and what it needs to build and run. Everything used to test it
+or to work on it lives in the separate private repository `AstraLibernis/zchecks`, folder
+`zmural/tools/` (owner's decision, 2026-11-30), and is run from there against this checkout
+(`ZMURAL=/path/to/zmural`, by default the checkout next to it):
+
+- the tests that run zmural inside real desktops (sway, niri, KWin, GNOME Shell and the other
+  compositors), the instance, packaging, uninstall and soak tests;
+- the Debian 13 root the KDE plugin and GNOME extension are built in (`plugin-root.sh`), the
+  release scripts (`release.sh`, `release-publish.sh`), the script that fetches the pinned
+  libmpv on Windows (`libmpv.ps1`; the pin itself is `tools/libmpv-pin.txt` here), the script
+  that vendors `third_party/waywallen-display`, and the dev-container set-up.
+
+Here: the Zig unit tests (`zig build test`). There is no CI workflow at the moment; it was
+removed on 2026-11-30 to be rebuilt later, so nothing builds or publishes a release
+automatically.
 
 ## What zmural needs, exactly
 

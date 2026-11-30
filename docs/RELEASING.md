@@ -1,5 +1,9 @@
 # Working builds and released builds
 
+> **2026-11-30:** the CI workflow (`.github/workflows/ci.yml`) was removed, to be rebuilt later, and the
+> tests and development scripts moved to the separate `zchecks` repository (folder `zmural/tools/`).
+> Where this page says CI or Actions, it describes how things were done until then.
+
 zmural is built two ways. They come from the same source; what differs is how they are
 compiled and what goes into them.
 
@@ -34,7 +38,7 @@ publishes it. Nothing is built on a developer's machine.
 2. **Preview (optional):** Actions > CI > Run workflow on `main`. It runs every test, builds
    both packages, and puts them in a **draft** release with those notes, which only the
    maintainer can see. Run it again after a fix: the draft's files are replaced.
-3. `tools/release.sh` checks the version, the notes and that `main` is pushed, then tags
+3. `zchecks/zmural/tools/release.sh` checks the version, the notes and that `main` is pushed, then tags
    `v<version>` and pushes the tag. CI runs everything again on the tagged commit and
    **publishes** the release (a 0.x version as a pre-release), replacing a preview draft
    of the same version if there is one.
@@ -48,7 +52,7 @@ What CI tests before publishing: the unit tests on both OSes; on Windows the zip
 unzipped into an empty folder and run (playback through libmpv, the CLI, crash codes,
 start with Windows, the uninstaller); on Linux the tarball's contents, its glibc ceiling and
 its debugging info. A hosted Linux runner has no GPU, so the tarball's desktop tests
-(`tools/package-test.sh`, `zchecks/zmural/tools/package-debian-test.sh`, `zchecks/zmural/tools/crash-test.sh`) run on a
+(`zchecks/zmural/tools/package-test.sh`, `zchecks/zmural/tools/package-debian-test.sh`, `zchecks/zmural/tools/crash-test.sh`) run on a
 machine with one before tagging.
 
 ## Building a package by hand
@@ -60,10 +64,10 @@ zig build package -Doptimize=ReleaseFast -Dtarget=x86_64-windows
 
 # Linux: zmural-<version>-linux-x86_64.tar.gz
 # The -Dtarget sets the oldest glibc (Debian 12) and a baseline x86-64 CPU; the KDE
-# plugin and GNOME extension are built inside a Debian 13 root (tools/plugin-root.sh
+# plugin and GNOME extension are built inside a Debian 13 root (zchecks/zmural/tools/plugin-root.sh
 # makes it once), the oldest system that meets what they declare, so they load there
 # and on everything newer.
-zig build package -Doptimize=ReleaseFast -Dtarget=x86_64-linux-gnu.2.36 -Dplugin-root=$(tools/plugin-root.sh)
+zig build package -Doptimize=ReleaseFast -Dtarget=x86_64-linux-gnu.2.36 -Dplugin-root=$(zchecks/zmural/tools/plugin-root.sh)
 ```
 
 The Linux target names the oldest glibc the tarball must run on (Debian 12); without it
@@ -81,11 +85,11 @@ asset of the GitHub release (it holds nothing secret; the source is public anywa
 it can't be rebuilt later: a new build has a new build ID and different addresses.
 
 Before publishing:
-- **Windows, libmpv:** `tools/libmpv.ps1 -Check` (is the pinned build still upstream?)
+- **Windows, libmpv:** `zchecks/zmural/tools/libmpv.ps1 -Check` (is the pinned build still upstream?)
   and `-Verify`; see [The pinned libmpv](#the-pinned-libmpv) below. Still open before
   the first Windows release: keep a copy of the mpv and FFmpeg sources that build used,
   so the LGPL source offer doesn't depend on the zhongfly release staying up.
-- Linux: `tools/package-test.sh` (the tarball extracted into an empty home) and
+- Linux: `zchecks/zmural/tools/package-test.sh` (the tarball extracted into an empty home) and
   `zchecks/zmural/tools/package-debian-test.sh` (inside Debian 12).
 - Windows: CI unzips the package into an empty folder on the Windows runner and runs it;
   on a real Windows desktop, [WINDOWS-PASS.md](WINDOWS-PASS.md) before publishing (no
@@ -97,14 +101,14 @@ The Windows release ships one exact build of `libmpv-2.dll`, from
 [zhongfly/mpv-winbuild](https://github.com/zhongfly/mpv-winbuild) (the LGPL dev
 archive). libmpv isn't in this repository: `tools/libmpv-pin.txt` names the build (its
 release tag, the archive and its SHA-256, the DLL's SHA-256, the mpv commit), and
-`tools/libmpv.ps1` is the only thing that reads or changes it. CI runs the same script.
+`zchecks/zmural/tools/libmpv.ps1` is the only thing that reads or changes it. CI runs the same script.
 
 | Command | What it does |
 |---|---|
-| `tools/libmpv.ps1` | Downloads the pinned archive, refuses it if a hash differs, puts `libmpv-2.dll` and `SOURCE.txt` in `third_party/mpv` |
-| `tools/libmpv.ps1 -Verify` | No network. Fails unless `THIRD_PARTY_NOTICES.md` and `licenses/libmpv-credits.txt` name the pinned build, `ci.yml` names none of its own, and the local DLL is that build |
-| `tools/libmpv.ps1 -Check` | Asks upstream whether the pinned build is still there (exit code 2 when it is gone) and whether a newer one exists |
-| `tools/libmpv.ps1 -Update` | Moves the pin to the newest upstream build, fetches it, and rewrites the two files that name it |
+| `zchecks/zmural/tools/libmpv.ps1` | Downloads the pinned archive, refuses it if a hash differs, puts `libmpv-2.dll` and `SOURCE.txt` in `third_party/mpv` |
+| `zchecks/zmural/tools/libmpv.ps1 -Verify` | No network. Fails unless `THIRD_PARTY_NOTICES.md` and `licenses/libmpv-credits.txt` name the pinned build, `ci.yml` names none of its own, and the local DLL is that build |
+| `zchecks/zmural/tools/libmpv.ps1 -Check` | Asks upstream whether the pinned build is still there (exit code 2 when it is gone) and whether a newer one exists |
+| `zchecks/zmural/tools/libmpv.ps1 -Update` | Moves the pin to the newest upstream build, fetches it, and rewrites the two files that name it |
 
 **Upstream keeps only recent builds** (it publishes several a day and deletes old ones),
 so a pin stops downloading after a while: that is what broke the first pin

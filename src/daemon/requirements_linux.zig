@@ -9,7 +9,7 @@
 //! - A Wayland session: every display path zmural has is a Wayland one.
 //! - KDE Plasma: zmural's wallpaper plugin is a Plasma 6 plugin (as
 //!   waywallen-display, which it comes from, declares), and it is built
-//!   against Qt 6.8 (inside a Debian 13 root: tools/plugin-root.sh), so it
+//!   against Qt 6.8 (inside a Debian 13 root: zchecks/zmural/tools/plugin-root.sh), so it
 //!   loads on Qt 6.8 or newer.
 //! - GNOME: the Shell versions zmural's extension lists in its metadata.json
 //!   (from waywallen-display; GNOME refuses an extension on a version it
