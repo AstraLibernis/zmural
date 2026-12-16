@@ -4,7 +4,7 @@
 
 Set videos, pictures and animated GIFs as your desktop wallpaper, with one app and one library on both operating systems. zmural stays out of your way: it pauses the moment a game or fullscreen app takes over, uses almost nothing while it's hidden, and never does anything that could trip anti-cheat.
 
-> **Status: early pre-release (0.1).** zmural works day to day on Windows 11 and on Linux (KDE Plasma, GNOME, Sway and other Wayland desktops), but it has had little time on other people's desktops yet. Download it from [Releases](https://github.com/AstraLibernis/zmural/releases), and please report what breaks. [docs/MILESTONES.md](docs/MILESTONES.md) says exactly what's done on each OS.
+> **Status: early pre-release (0.1).** zmural works day to day on Windows 11 and on Linux (KDE Plasma, GNOME, Sway and other Wayland desktops), but it has had little time on other people's desktops yet. Download it from [Releases](https://github.com/AstraLibernis/zmural/releases), and please report what breaks. `plans/zmural/MILESTONES.md` says exactly what's done on each OS.
 
 ## Contents
 
@@ -35,7 +35,7 @@ Working today on both Windows and Linux:
 
 **Windows only, so far:** web-page wallpapers (an HTML page saved on your computer; always offline).
 
-**Coming next:** a view of every monitor in the settings window, then web wallpapers on Linux. [docs/MILESTONES.md](docs/MILESTONES.md) has the plan.
+**Coming next:** a view of every monitor in the settings window, then web wallpapers on Linux. The plan (`plans/zmural/MILESTONES.md`) is kept outside this repository since 2026-12-16, in the maintainer's plans folder.
 
 ## What you need
 
@@ -175,7 +175,7 @@ Use **Uninstall** on the settings window's General page, or run `zmural-console 
 
 ## Security
 
-Wallpapers are files people download, so zmural treats them as untrusted. It shows them only with its own built-in players. There are no plugins, no third-party players and no programs as wallpapers, and no wallpaper is given network access. This section lists what protects you today and, just as plainly, what doesn't yet. [docs/MILESTONES.md](docs/MILESTONES.md) tracks the fixes.
+Wallpapers are files people download, so zmural treats them as untrusted. It shows them only with its own built-in players. There are no plugins, no third-party players and no programs as wallpapers, and no wallpaper is given network access. This section lists what protects you today and, just as plainly, what doesn't yet. `plans/zmural/MILESTONES.md` tracks the fixes.
 
 **What protects you today**
 - **Control is local only.** There is no network port, and clients check that whoever answers really is your zmural before sending anything.
@@ -224,7 +224,7 @@ zmural takes the proven ideas from both and drops the weight. The zmural column 
 - [docs/BUILDING.md](docs/BUILDING.md): building from source, tests, cross-compiling, and the exact system requirements.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how zmural is put together, its design principles, and the full feature plan.
 - [docs/WALLPAPER-FORMAT.md](docs/WALLPAPER-FORMAT.md): making wallpaper packages (`zmural.toml`, properties, the JS API).
-- [docs/MILESTONES.md](docs/MILESTONES.md): the plan, release by release, and what works on each OS.
+- `plans/zmural/MILESTONES.md`: the plan, release by release, and what works on each OS.
 - [docs/RELEASING.md](docs/RELEASING.md): working builds versus released builds, publishing a release, and reading crash reports.
 - [docs/CONTROLS.md](docs/CONTROLS.md): every button, menu item and command, and what tests it.
 - [docs/WINDOWS-PASS.md](docs/WINDOWS-PASS.md): the by-hand check on a real Windows desktop before each release.

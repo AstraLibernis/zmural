@@ -1,6 +1,6 @@
 # zmural architecture
 
-How zmural is put together, the principles behind it, and the full feature plan. For what works today, see the README's [What it does](../README.md#what-it-does) and [MILESTONES.md](MILESTONES.md).
+How zmural is put together, the principles behind it, and the full feature plan. For what works today, see the README's [What it does](../README.md#what-it-does) and `plans/zmural/MILESTONES.md`.
 
 ## Design principles
 
@@ -101,7 +101,7 @@ The goal is one canonical ID everywhere: a hash of the EDID manufacturer, produc
 - **UI:** the settings window, one immediate-mode UI shared by both OSes with no UI framework. The pages and widgets are common code; only the drawing backend and the window differ: Direct2D and DirectWrite over the Mica backdrop on Windows, Cairo and Pango in a plain Wayland (xdg-shell) window on Linux. It holds no state of its own and talks to zmural over the control protocol, from a thread of its own inside zmural's process. That is deliberate: if the window breaks, zmural stops with it and you see it, instead of settings quietly not working. The tray icon opens it, and so does `zmural --settings`. It works by keyboard too: Tab moves between the sidebar, the player card and the page, the arrows move in the direction pressed, Enter or Space presses, the Menu key opens a wallpaper's menu, and Escape closes the window.
 
 ## Roadmap
-The plan, release by release, is in [MILESTONES.md](MILESTONES.md): 0.1.1 makes every control work and be tested with real input; 0.2 is stability on both OSes; 0.3 monitors; 0.4 web wallpapers on Linux and wallpapers that react; 0.5 the renderer sandbox, signed releases and Linux packages; then 1.0. There will be no online gallery: zmural imports wallpapers you download yourself.
+The plan, release by release, is in `plans/zmural/MILESTONES.md`: 0.1.1 makes every control work and be tested with real input; 0.2 is stability on both OSes; 0.3 monitors; 0.4 web wallpapers on Linux and wallpapers that react; 0.5 the renderer sandbox, signed releases and Linux packages; then 1.0. There will be no online gallery: zmural imports wallpapers you download yourself.
 
 ## Project layout
 ```
@@ -131,7 +131,7 @@ zmural/
 
 ## The full feature plan
 
-This is the goal, not what works today; [MILESTONES.md](MILESTONES.md) has the current state.
+This is the goal, not what works today; `plans/zmural/MILESTONES.md` has the current state.
 
 **Wallpapers**
 - Video (mp4, mkv, webm, mov…) with hardware decoding, looping, speed and volume.
@@ -169,7 +169,7 @@ This is the goal, not what works today; [MILESTONES.md](MILESTONES.md) has the c
 | GameMode active | – | ✓ |
 | Another app playing audio (mute only) | ✓ | ✓ |
 
-This is the plan. Today Linux detects "mostly covered" only on Sway, Hyprland and Wayfire, and specific apps on KDE Plasma, Sway, Niri, Hyprland and Wayfire (not GNOME); neither OS detects other apps' audio; [MILESTONES.md](MILESTONES.md) has the current state.
+This is the plan. Today Linux detects "mostly covered" only on Sway, Hyprland and Wayfire, and specific apps on KDE Plasma, Sway, Niri, Hyprland and Wayfire (not GNOME); neither OS detects other apps' audio; `plans/zmural/MILESTONES.md` has the current state.
 
 **Also**
 - Fade / wipe transitions between wallpapers, and blur-while-paused.
