@@ -16,6 +16,10 @@ pub fn build(b: *std.Build) void {
     // at run time (the daemon, the settings window and the pipes all use threads). It needs LLVM
     // (the self-hosted x86 backend does not instrument), libc, and an explicit linux-gnu target,
     // whose kernel headers ship with Zig; the native target reads /usr/include, which lacks them.
+    // KNOWN ISSUE (2026-12-17), patch in progress upstream: ThreadSanitizer can report false races
+    // on large buffers that grow. Zig 0.17.1's bundled libtsan (LLVM 22) does not intercept mremap.
+    // LLVM fixed it (llvm/llvm-project#230705, PR #230707, merged 2026-12-03); we wait for a Zig
+    // release that ships it, then rerun provenance lab/tsan. Details: provenance finding F47.
     tsan = b.option(bool, "tsan", "Build the tests with ThreadSanitizer (Linux x86_64 only)") orelse false;
     const std_target = b.standardTargetOptions(.{});
     const target = if (tsan)
