@@ -1,5 +1,8 @@
 # zmural
 
+> **ARCHIVED 2026-12-20.** Zig work has ended; new work moves to Rust. This repository is kept read-only as it
+> stood (tag `pre-archive-20261220`). Nothing here is maintained.
+
 **A free, open-source live wallpaper manager for Windows and Linux.**
 
 Set videos, pictures and animated GIFs as your desktop wallpaper, with one app and one library on both operating systems. zmural stays out of your way: it pauses the moment a game or fullscreen app takes over, uses almost nothing while it's hidden, and never does anything that could trip anti-cheat.
